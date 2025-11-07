@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Users</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f9f9f9; }
+        h2 { text-align: center; margin-top: 20px; }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #2563eb;
+            color: #fff;
+        }
+        tr:nth-child(even) { background: #f2f2f2; }
+        a {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 8px 12px;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <h2>All Registered Users</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email (Username)</th>
+                <th>Date Joined</th>
+                <th>Is Staff</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.date_joined }}</td>
+                <td>{{ user.is_staff }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No users found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'website:logout' %}">Logout</a>
+    <a href="{% url 'website:signup' %}">Back to Signup</a>
+</body>
+</html>

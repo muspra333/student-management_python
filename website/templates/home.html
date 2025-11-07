@@ -1,0 +1,145 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Management System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #fff;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      padding: 20px;
+    }
+
+    .left img {
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .right {
+      max-width: 500px;
+    }
+
+    .right h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #1a1a1a;
+    }
+
+    .right p {
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #6c4ed2;
+      color: #fff;
+      padding: 10px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      margin-right: 15px;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #5637b8;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid #6c4ed2;
+      color: #6c4ed2;
+      padding: 10px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: #6c4ed2;
+      color: #fff;
+    }
+
+    .signup {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .signup a {
+      color: #6c4ed2;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .left img {
+        max-width: 350px;
+        margin-bottom: 20px;
+      }
+
+      .right {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Side Image -->
+    <div class="left">
+   <img src="{% static 'image/p1.svg' %}" alt="School Illustration">
+    </div>
+
+    <!-- Right Side Content -->
+    <div class="right">
+      <h1>Welcome to<br> School Management System</h1>
+      <p>
+        Streamline school management, class organization, and add students and faculty.
+        Seamlessly track attendance, assess performance, and provide feedback.
+        Access records, view marks, and communicate effortlessly.
+      </p>
+    <a href="{% url 'website:choose' %}" class="btn">LOGIN</a>
+      <a href=" " class="btn-outline">LOGIN AS GUEST</a>
+      <div class="signup">
+        Don’t have an account? <a href="{% url 'website:choose' %}">Sign up</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        .confirmation { background: #f8f9fa; padding: 20px; border-radius: 5px; }
+        .btn { padding: 8px 15px; text-decoration: none; border-radius: 3px; }
+        .btn-danger { background: #dc3545; color: white; border: none; }
+        .btn-secondary { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Delete Student</h2>
+
+    <div class="confirmation">
+        <p>Are you sure you want to delete student <strong>{{ student.name }}</strong> ({{ student.regno }})?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'website:teacher_dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

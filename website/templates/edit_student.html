@@ -1,0 +1,53 @@
+<!-- Similar to add_student.html but with pre-filled values -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 8px; border: 1px solid #ddd; }
+        .btn { padding: 8px 15px; text-decoration: none; border-radius: 3px; }
+        .btn-primary { background: #007bff; color: white; border: none; }
+        .btn-secondary { background: #6c757d; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Edit Student</h2>
+
+    <div class="messages">
+        {% for message in messages %}
+            <div style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %};">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Registration Number:</label>
+            <input type="text" name="regno" value="{{ student.regno }}" required>
+        </div>
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ student.name }}" required>
+        </div>
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ student.email }}" required>
+        </div>
+        <div class="form-group">
+            <label>Department:</label>
+            <input type="text" name="department" value="{{ student.department }}" required>
+        </div>
+        <div class="form-group">
+            <label>Year:</label>
+            <input type="text" name="year" value="{{ student.year }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Student</button>
+        <a href="{% url 'website:teacher_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</body>
+</html>
